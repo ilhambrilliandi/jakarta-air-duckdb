@@ -17,6 +17,10 @@ def test_silver_has_no_missing_markers_or_negatives():
     assert one("SELECT count(*) FROM silver_pm25 WHERE pm25_ugm3 < 0 OR pm25_ugm3 > 1000") == 0
 
 
+def test_silver_has_no_off_scale_ceiling_readings():
+    assert one("SELECT count(*) FROM silver_pm25 WHERE pm25_ugm3 >= 985") == 0
+
+
 def test_silver_has_one_row_per_station_hour():
     assert one("SELECT count(*) - count(DISTINCT (location_id, ts)) FROM silver_pm25") == 0
 
